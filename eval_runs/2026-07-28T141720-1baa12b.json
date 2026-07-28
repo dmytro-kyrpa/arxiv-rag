@@ -1,0 +1,185 @@
+{
+  "config": {
+    "voyage_model": "voyage-3",
+    "claude_model": "claude-sonnet-4-6",
+    "judge_model": "claude-sonnet-4-6",
+    "k": 5,
+    "corpus_size": 500,
+    "git_sha": "1baa12b",
+    "timestamp": "2026-07-28T14:17:20"
+  },
+  "retrieval": {
+    "n": 25,
+    "context_recall": 0.96,
+    "mrr": 0.908,
+    "by_type": {
+      "attribution": 1.0,
+      "synthesis": 0.8,
+      "method": 1.0,
+      "retrieval_stress": 1.0
+    },
+    "misses": [
+      "g20"
+    ]
+  },
+  "generation": {
+    "answerable_n": 25,
+    "abstention_n": 5,
+    "faithfulness": 1.0,
+    "answer_correctness": 1.0,
+    "citation_accuracy": 1.0,
+    "format_compliance": 1.0,
+    "over_abstention_rate": 0.08,
+    "abstention_accuracy": 1.0,
+    "latency_mean_s": 4.47,
+    "latency_p95_s": 7.62,
+    "per_row": [
+      {
+        "id": "g01",
+        "faithful": true,
+        "correct": true,
+        "citations_valid": true
+      },
+      {
+        "id": "g02",
+        "faithful": true,
+        "correct": true,
+        "citations_valid": true
+      },
+      {
+        "id": "g03",
+        "faithful": true,
+        "correct": true,
+        "citations_valid": true
+      },
+      {
+        "id": "g04",
+        "over_abstention": true
+      },
+      {
+        "id": "g05",
+        "faithful": true,
+        "correct": true,
+        "citations_valid": true
+      },
+      {
+        "id": "g06",
+        "faithful": true,
+        "correct": true,
+        "citations_valid": true
+      },
+      {
+        "id": "g07",
+        "faithful": true,
+        "correct": true,
+        "citations_valid": true
+      },
+      {
+        "id": "g08",
+        "faithful": true,
+        "correct": true,
+        "citations_valid": true
+      },
+      {
+        "id": "g09",
+        "faithful": true,
+        "correct": true,
+        "citations_valid": true
+      },
+      {
+        "id": "g10",
+        "faithful": true,
+        "correct": true,
+        "citations_valid": true
+      },
+      {
+        "id": "g11",
+        "faithful": true,
+        "correct": true,
+        "citations_valid": true
+      },
+      {
+        "id": "g12",
+        "faithful": true,
+        "correct": true,
+        "citations_valid": true
+      },
+      {
+        "id": "g13",
+        "faithful": true,
+        "correct": true,
+        "citations_valid": true
+      },
+      {
+        "id": "g14",
+        "faithful": true,
+        "correct": true,
+        "citations_valid": true
+      },
+      {
+        "id": "g15",
+        "faithful": true,
+        "correct": true,
+        "citations_valid": true
+      },
+      {
+        "id": "g16",
+        "faithful": true,
+        "correct": true,
+        "citations_valid": true
+      },
+      {
+        "id": "g17",
+        "faithful": true,
+        "correct": true,
+        "citations_valid": true
+      },
+      {
+        "id": "g18",
+        "faithful": true,
+        "correct": true,
+        "citations_valid": true
+      },
+      {
+        "id": "g19",
+        "faithful": true,
+        "correct": true,
+        "citations_valid": true
+      },
+      {
+        "id": "g20",
+        "over_abstention": true
+      },
+      {
+        "id": "g21",
+        "faithful": true,
+        "correct": true,
+        "citations_valid": true
+      },
+      {
+        "id": "g22",
+        "faithful": true,
+        "correct": true,
+        "citations_valid": true
+      },
+      {
+        "id": "g23",
+        "faithful": true,
+        "correct": true,
+        "citations_valid": true
+      },
+      {
+        "id": "g24",
+        "faithful": true,
+        "correct": true,
+        "citations_valid": true
+      },
+      {
+        "id": "g25",
+        "faithful": true,
+        "correct": true,
+        "citations_valid": true
+      }
+    ]
+  }
+}

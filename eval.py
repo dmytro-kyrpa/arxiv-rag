@@ -52,23 +52,37 @@ def retrieval_eval(golden, k=rag.K):
 
 # ---------- 2) GENERATION EVAL ----------
 JUDGE_SYS = """You are a strict evaluator of a RAG answer. Return ONLY a JSON object, no prose:
-{"faithful": true/false, "correct": true/false, "citations_valid": true/false}
+{"faithful": true/false, "faithful_reason": "<one short sentence>",
+ "correct": true/false, "correct_reason": "<one short sentence>",
+ "citations_valid": true/false, "citations_reason": "<one short sentence>"}
 - faithful: every factual claim in ANSWER is supported by CONTEXT (no outside facts).
 - correct: ANSWER conveys the same key information as REFERENCE.
-- citations_valid: each [arXiv id] cited in ANSWER actually supports the specific claim it is attached to, per CONTEXT."""
+- citations_valid: each [arXiv id] cited in ANSWER actually supports the specific claim it is attached to, per CONTEXT.
+Each *_reason must briefly justify the verdict."""
 
 
 def judge(answer, context, reference):
+    """LLM-as-judge. Instrumented as a Langfuse generation span so the judge's
+    input/output/reasoning is auditable (the eval is observable, not just the RAG)."""
     user = f"CONTEXT:\n{context}\n\nREFERENCE:\n{reference}\n\nANSWER:\n{answer}"
-    msg = rag.claude.messages.create(model=JUDGE_MODEL, max_tokens=150,
-                                     system=JUDGE_SYS,
-                                     messages=[{"role": "user", "content": user}])
-    txt = re.sub(r"^```(json)?|```$", "", msg.content[0].text.strip()).strip()
-    try:
-        d = json.loads(txt)
-        return {k: bool(d.get(k)) for k in ("faithful", "correct", "citations_valid")}
-    except Exception:
-        return {"faithful": None, "correct": None, "citations_valid": None}
+    with rag.lf.start_as_current_observation(
+            name="judge", as_type="generation", model=JUDGE_MODEL,
+            input=[{"role": "system", "content": JUDGE_SYS},
+                   {"role": "user", "content": user}]) as gen:
+        msg = rag.claude.messages.create(model=JUDGE_MODEL, max_tokens=400,
+                                         system=JUDGE_SYS,
+                                         messages=[{"role": "user", "content": user}])
+        txt = re.sub(r"^```(json)?|```$", "", msg.content[0].text.strip()).strip()
+        try:
+            d = json.loads(txt)
+            out = {k: bool(d.get(k)) for k in ("faithful", "correct", "citations_valid")}
+            out.update({k: d.get(k, "") for k in
+                        ("faithful_reason", "correct_reason", "citations_reason")})
+        except Exception:
+            out = {"faithful": None, "correct": None, "citations_valid": None}
+        gen.update(output=out, usage_details={"input": msg.usage.input_tokens,
+                                              "output": msg.usage.output_tokens})
+        return out
 
 
 def is_abstention(ans):

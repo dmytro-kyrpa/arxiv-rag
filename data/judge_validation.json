@@ -1,0 +1,67 @@
+[
+  {
+    "id": "g21",
+    "q": "What does QASC integrate into the chunking stage that fixed/semantic chunking doesn't?",
+    "answer": "QASC integrates **user queries** directly into the chunking stage, which fixed chunking and semantic chunking do not do [2605.22834]. Specifically, it uses cosine similarity scoring between sentence and query embeddings to identify seed sentences, contextual window expansion around those seeds to preserve coherence, and chunk-level score aggregation to ensure holistic relevance \u2014 all driven by the query at segmentation time [2605.22834].\n\nSources: [2605.22834]",
+    "context_ids": [
+      "2605.22834",
+      "2606.00881",
+      "2607.01852",
+      "2606.16661",
+      "2605.00318"
+    ],
+    "judge_faithful": true
+  },
+  {
+    "id": "g04",
+    "q": "What problem does the RARE framework address in RAG evaluation?",
+    "answer": "The RARE framework addresses the mismatch between existing QA benchmarks and real-world RAG systems caused by **high document redundancy**. Standard benchmarks assume distinct documents with minimal overlap, but real-world corpora (e.g., financial reports, legal codes, patents) exhibit strong inter-document similarity. This mismatch undermines evaluation validity in two ways: (1) retrievers can be unfairly undervalued when they retrieve documents with sufficient evidence that aren't the exact expected ones, and (2) retrievers performing well on standard benchmarks often generalize poorly to highly redundant real-world corpora [2604.19047].\n\nAdditionally, RARE addresses the unreliability of LLM-based benchmark data generation, where LLMs often yield trivial outputs when multiple quality criteria are required. Its CRRF component scores criteria separately and fuses decisions by rank to improve reliability [2604.19047].\n\nThe framework demonstrates the severity of this gap: a strong retriever baseline drops from 66.4% PerfRecall@10 on standard 4-hop General-Wiki to only 5.0\u201327.9% PerfRecall@10 on domain-specific corpora, revealing robustness gaps that current benchmarks fail to capture [2604.19047].\n\nSources: [2604.19047]",
+    "context_ids": [
+      "2606.25191",
+      "2607.14400",
+      "2605.05818",
+      "2605.08838",
+      "2604.19047"
+    ],
+    "judge_faithful": true
+  },
+  {
+    "id": "g01",
+    "q": "What advantage do hypergraph-based RAG systems have over traditional graph-based RAG?",
+    "answer": "Hypergraph-based RAG systems offer several advantages over traditional graph-based RAG:\n\n1. **Richer relational structure**: Hypergraph-based RAG systems surpass traditional graph-based approaches by organizing complex **n-ary atomic facts** among entities, rather than relying solely on **binary relationships** [2607.19830].\n\n2. **Better multi-hop evidence organization**: Traditional graph-based memories often rely on pairwise or entity-centered keys that **fragment multi-hop evidence**, whereas hypergraph key-value retrieval assembles answer-path hyperedges that expose answer chains more effectively. Weighted hypergraph key-value retrieval improves over KG-PPR by +3.426 F1 on 2WikiMultiHopQA and +3.592 F1 on MuSiQue [2606.07218].\n\n3. **Reusable evidence-control mechanism**: Key-value-separated hypergraph organization can serve as a reusable evidence-control mechanism for multi-hop RAG, and source-level ablations show that matched non-hypergraph structured signals do not match the hypergraph key-value gains [2606.07218].\n\n4. **Visual structure awareness** (unique to VizRAG): By incorporating visual representations of hypergraphs, hypergraph-based RAG can leverage the visual perception capabilities of modern multimodal LLMs, which unimodal text-centric graph RAG frameworks cannot [2607.19830].\n\nSources: [2607.19830], [2606.07218]",
+    "context_ids": [
+      "2607.19830",
+      "2606.07218",
+      "2606.25656",
+      "2605.19735",
+      "2606.15971"
+    ],
+    "judge_faithful": true
+  },
+  {
+    "id": "g24",
+    "q": "What three ideas underpin the retrieval pipeline for the Ukrainian document-understanding task?",
+    "answer": "Based on [2605.10296], the retrieval pipeline for the Ukrainian multi-domain document understanding task is built around three ideas:\n\n1. **Contextual chunking of PDFs** \u2014 preserving document structure during ingestion [2605.10296]\n2. **Question-aware dense retrieval and reranking** \u2014 relevance estimation conditioned on both the question and answer options [2605.10296]\n3. **Constrained answer generation from a small set of reranked passages** \u2014 limiting generation to top reranked passages rather than the full document [2605.10296]\n\nSources: [2605.10296]",
+    "context_ids": [
+      "2605.10296",
+      "2604.22095",
+      "2605.20684",
+      "2605.22203",
+      "2605.03799"
+    ],
+    "judge_faithful": true
+  },
+  {
+    "id": "g09",
+    "q": "What mechanism does the QPP study propose to pick the best query variant before running the full pipeline?",
+    "answer": "The study proposes using **Query Performance Prediction (QPP)** as a mechanism for variant selection, specifically focusing on **intra-topic discrimination** \u2014 selecting the optimal reformulation among competing variants of the same information need, rather than estimating query difficulty across different topics [2604.22661].\n\nKey findings include:\n- Both **pre- and post-retrieval predictors** are evaluated under correlation- and decision-based metrics [2604.22661].\n- Notably, **lightweight pre-retrieval predictors** frequently match or outperform more expensive post-retrieval methods, offering a latency-efficient approach to robust RAG [2604.22661].\n- The approach enables **selective execution**: identifying the best query variant *before* incurring downstream retrieval and generation costs [2604.22661].\n\nSources: [2604.22661]",
+    "context_ids": [
+      "2604.22661",
+      "2607.04008",
+      "2605.27220",
+      "2607.16431",
+      "2604.18257"
+    ],
+    "judge_faithful": true
+  }
+]

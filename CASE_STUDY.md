@@ -157,16 +157,27 @@ label came by construction — no separate relevance labeling.
 ---
 
 ## 8. Observability & versioning (LLMOps)
-- **Observability (Langfuse):** every query emits a **trace** (the whole request) with nested **spans**
-  (`retrieve` → ids+distances; `generate` → prompt, answer, tokens, cost, latency). Lets you see, per
-  request, *retrieval vs generation* — the two evils, made visible in production.
+- **Query tracing (Langfuse):** every `query()` emits a **trace** (the whole request) with nested
+  **spans** (`retrieve` → ids+distances; `generate` → prompt, answer, tokens, cost, latency). See, per
+  request, *retrieval vs generation* — the two evils, made visible.
   - *Trace* = the whole request; *span* = one timed step within it.
-- **Versioning (planned):** stamp each eval run with config (models, `k`, prompt version, corpus
-  date-range) + git SHA, and save results per run — so v1 vs v2 are comparable. An eval number is
-  meaningless without the config that produced it.
+- **Eval results as a dashboard (Langfuse Datasets → Experiments):** the golden set is a **Dataset**;
+  each eval run is a **Dataset Run / Experiment** — one row with the aggregated scores
+  (`retrieval_hit`, `faithfulness`, `answer_correctness`, `citation_accuracy`, `format_ok`,
+  `abstained_correctly`, `did_not_over_abstain`). Click a run → per-item scores → the linked trace.
+  Select two runs → compare side-by-side (this is how you'd show v1 vs v2). *(UI gotchas: runs live
+  under the "Experiments" tab, not "Items"; enable score columns via the "Columns" toggle.)*
+- **The eval is observable too — the judge is not a black box.** The LLM-as-judge call is itself
+  instrumented as a Langfuse **generation span** (input/output/tokens auditable), and the judge returns
+  a **one-line reason per verdict**, stored as the **score's comment**. So for any answer you can see
+  *why* it scored 1/0 — you can audit and validate a judgment, not just read the number.
+- **Versioning (implemented):** every run is stamped with config (models, `k`, corpus size, **git SHA**,
+  timestamp) and saved to `eval_runs/<timestamp>-<sha>.json`; runs are also comparable in the Langfuse
+  Experiments view. An eval number is meaningless without the config that produced it.
 
-**Lessons:** *"how do you know a change improved the system?"* → versioning + eval.
-*"how do you debug a bad answer in prod?"* → observability/tracing.
+**Lessons:** *"how do you know a change improved the system?"* → versioning + eval + run comparison.
+*"how do you debug a bad answer in prod?"* → trace the request. *"how do you trust the judge?"* →
+make the judge observable and self-explaining, then validate it.
 
 ---
 
@@ -178,6 +189,8 @@ label came by construction — no separate relevance labeling.
 5. **Eval-first** — don't add complexity (few-shot) on faith; let the eval justify it.
 6. **Two evals** — retrieval vs generation, separated, so you know what to fix.
 7. **Ground truth for free** — derive questions from sources to auto-produce labels.
-8. **Validate the judge** — before scaling an LLM-as-judge.
-9. **Observability** — trace each request to separate retrieval from generation failures.
+8. **Validate the judge — and make it observable + self-explaining** (trace the judge call, have it
+   return a reason per verdict) before scaling an LLM-as-judge. A black-box judge can't be trusted.
+9. **Observability** — trace each request to separate retrieval from generation failures; surface eval
+   results as a comparable dashboard (Langfuse Experiments), not buried JSON.
 10. **The eval is the differentiator** — 99% of portfolio RAGs have none; it's also the best lesson.
