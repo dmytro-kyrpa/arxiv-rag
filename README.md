@@ -27,6 +27,11 @@ Ask something like *"How can retrieval precision in RAG be improved?"* and the a
 That refusal is deliberate. A RAG that always answers — even with no supporting evidence — is a confident
 liar. Knowing when to say *"I don't know"* is a feature, and the evaluation later checks it explicitly.
 
+**Source of truth.** The assistant only ever answers from a fixed corpus of **~500 recent arXiv abstracts
+(Apr–Jul 2026) on RAG & LLM evaluation**, pulled from the arXiv API. That boundary is the point: it's why
+every claim can be cited to a specific paper, and why the system can honestly refuse anything that falls
+outside it. *(v1 indexes abstracts, not full paper bodies — a deliberate scope, see limitations.)*
+
 ---
 
 ## Architecture & design
