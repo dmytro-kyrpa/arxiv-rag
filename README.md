@@ -1,17 +1,11 @@
-# Grounded RAG over AI research — with the evaluation and observability to trust it
+# Grounded RAG + Two-Part Eval + Observability (arXiv)
 
-I wanted a way to keep up with a fast-moving corner of AI — the flood of new papers on **RAG and LLM
-evaluation** — without reading all of them, and without trusting a chatbot that invents citations. So I
-built a small research assistant: ask it a question, and it answers **grounded in real arXiv papers, with
-citations** — or it tells you honestly when the answer isn't in its library.
+A research assistant over ~500 recent arXiv papers on **RAG and LLM evaluation**. Ask it a question and it
+returns a **grounded, cited answer** drawn from those papers — or says when the answer isn't in its corpus.
+Alongside the RAG itself, it includes a **two-part evaluation** (retrieval and generation) and
+**observability**, so each answer's quality can be measured.
 
-Answering, it turns out, is the easy part. The question that actually matters for any AI product is:
-**how do you know the answer is any good — and how do you find out when it isn't?** That's what this
-project is really about. It's a working RAG wrapped in the two things most demos skip: a real
-**evaluation** and full **observability**.
-
-*Companion to my [self-correcting coding agent](https://github.com/dmytro-kyrpa/langgraph-coding-agent):
-that project pairs an **agent** with a **benchmark**; this one pairs a **RAG** with an **eval**.*
+*Companion to my [self-correcting coding agent](https://github.com/dmytro-kyrpa/langgraph-coding-agent): that project pairs an **agent** with a **benchmark**; this one pairs a **RAG** with an **eval**.*
 
 ---
 
@@ -60,7 +54,7 @@ thing offline:
  └───────────────────────────────────────────────────────────────────────────────┘
 ```
 
-Two design decisions carry the whole project:
+Two design decisions shape the rest:
 
 - **Retrieval and generation are separate stages.** That's what makes the two-part eval possible — you
   can test each independently and know *which* one failed.
@@ -90,17 +84,17 @@ source" label came for free, by construction.
 
 ---
 
-## The most instructive thing that happened
+## A real miss the eval caught
 
-The eval caught a real failure — and it turned out to be the best part of the project.
+The eval flagged one genuine retrieval failure, and it's worth walking through.
 
 One question asked what limitation a paper called **AB-RAG** addresses. Vector search **missed it
 entirely** — the paper wasn't even in the top 20. Why? The question was phrased abstractly, which doesn't
 sit near the paper's content in embedding space, and "AB-RAG" is an **exact keyword vector search can't
 match** (a keyword/BM25 search would have found it instantly).
 
-The satisfying part: because retrieval handed the model irrelevant papers, the RAG **correctly refused to
-answer** rather than hallucinate. The failure propagated *correctly* — retrieval broke, generation stayed
+Because retrieval handed the model irrelevant papers, the RAG **correctly refused to answer** rather than
+hallucinate. The failure propagated *correctly* — retrieval broke, generation stayed
 honest. That single case shows both evals at once, and it wrote the argument for the next version (hybrid
 keyword + vector retrieval) all by itself.
 
@@ -143,10 +137,9 @@ miss — not the perfect scores. (Details: [`data/golden_verification.md`](data/
 
 ---
 
-## What this demonstrates (the one lesson)
+## The one lesson
 
-If there's a single takeaway: **a relevant passage is not a correct answer, and a 1.0 from an unvalidated
-judge is not trust.** Everything here follows from taking that seriously — separating retrieval from
+**A relevant passage is not a correct answer, and a 1.0 from an unvalidated judge is not trust.** Everything here follows from taking that seriously — separating retrieval from
 generation so you know what to fix, guarding a probabilistic model with deterministic rules so its output
 stays checkable, adding complexity (like few-shot examples) *only* when the eval proves it's needed, and
 naming every tradeoff instead of hiding it. The reasoning behind each decision is in
