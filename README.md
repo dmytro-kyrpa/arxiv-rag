@@ -196,7 +196,7 @@ The `g20` miss already pointed the way. In priority order (full list in [`ROADMA
 - **A tougher judge validation** — seed deliberately-wrong answers as true-negatives, so the judge is
   tested on *catching* bad answers, not just passing good ones.
 
-**Honest limitations (v1):** abstracts-only · vector-only retrieval · recency-scoped corpus (Apr–Jul 2026)
+**Limitations (v1):** abstracts-only · vector-only retrieval · recency-scoped corpus (Apr–Jul 2026)
 · same-family judge validated only on faithful answers. Each is a deliberate v1 scope with a fix above.
 
 ---
