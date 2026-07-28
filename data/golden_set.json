@@ -1,0 +1,292 @@
+[
+  {
+    "id": "g01",
+    "q": "What advantage do hypergraph-based RAG systems have over traditional graph-based RAG?",
+    "gold_ids": [
+      "2607.19830"
+    ],
+    "reference": "They organize complex n-ary (multi-entity) facts, not just binary relationships between entities.",
+    "type": "attribution",
+    "verified": false
+  },
+  {
+    "id": "g02",
+    "q": "Which RAG variants does the 'Is GraphRAG Needed?' framework compare on semi-structured KBs?",
+    "gold_ids": [
+      "2606.25656"
+    ],
+    "reference": "Regular RAG, GraphRAG, Modular RAG, and Agentic RAG (9 standardized scenarios).",
+    "type": "attribution",
+    "verified": false
+  },
+  {
+    "id": "g03",
+    "q": "Which evaluation libraries were compared in the applied-context RAG metrics study?",
+    "gold_ids": [
+      "2607.07302"
+    ],
+    "reference": "Ragas, DeepEval, RAGChecker, and Opik.",
+    "type": "attribution",
+    "verified": false
+  },
+  {
+    "id": "g04",
+    "q": "What problem does the RARE framework address in RAG evaluation?",
+    "gold_ids": [
+      "2604.19047"
+    ],
+    "reference": "Redundancy across highly-similar documents isn't accounted for, unfairly undervaluing retrievers; RARE is redundancy-aware.",
+    "type": "synthesis",
+    "verified": false
+  },
+  {
+    "id": "g05",
+    "q": "How does CORTEX detect hallucinations in RAG outputs?",
+    "gold_ids": [
+      "2606.31033"
+    ],
+    "reference": "Token-level: compares internal representations; grounded tokens are more strongly influenced by retrieved docs than hallucinated ones.",
+    "type": "method",
+    "verified": false
+  },
+  {
+    "id": "g06",
+    "q": "What LLM-as-a-judge problem does the Eval-Pair Matrix protocol target?",
+    "gold_ids": [
+      "2607.10626"
+    ],
+    "reference": "Self-leniency when the same model family is both generator and judge; a controlled meta-eval inducing answer-causal contradictions.",
+    "type": "attribution",
+    "verified": false
+  },
+  {
+    "id": "g07",
+    "q": "What does the fixed-budget cluster-aware standard fix to make LLM-judge comparisons reliable in multi-hop RAG?",
+    "gold_ids": [
+      "2605.27789"
+    ],
+    "reference": "It fixes the top-100 candidate pool, evidence budget, answer cap, generator, and prompt (and accounts for clustered data).",
+    "type": "method",
+    "verified": false
+  },
+  {
+    "id": "g08",
+    "q": "By how much can entity-based chunk filtering reduce vector index size while preserving quality?",
+    "gold_ids": [
+      "2604.24334"
+    ],
+    "reference": "~25-36% reduction while keeping retrieval quality close to baseline.",
+    "type": "attribution",
+    "verified": false
+  },
+  {
+    "id": "g09",
+    "q": "What mechanism does the QPP study propose to pick the best query variant before running the full pipeline?",
+    "gold_ids": [
+      "2604.22661"
+    ],
+    "reference": "Query Performance Prediction (QPP) for pre-retrieval variant selection; lightweight pre-retrieval predictors can match/beat post-retrieval ones.",
+    "type": "method",
+    "verified": false
+  },
+  {
+    "id": "g10",
+    "q": "How much does HaS reduce retrieval latency, and at what accuracy cost?",
+    "gold_ids": [
+      "2604.20452"
+    ],
+    "reference": "23.74-36.99% latency reduction with only ~1-2% accuracy drop, via homology-aware speculative retrieval.",
+    "type": "attribution",
+    "verified": false
+  },
+  {
+    "id": "g11",
+    "q": "Why can a RAG answer be wrong even when the correct passage was retrieved?",
+    "gold_ids": [
+      "2605.27294"
+    ],
+    "reference": "The reader must still pick the right passage among hard competitors that look relevant; reducing hard competitors improves reading.",
+    "type": "synthesis",
+    "verified": false
+  },
+  {
+    "id": "g12",
+    "q": "Which large-scale study found that adding retrieval gave only marginal, inconsistent gains over a no-retrieval baseline?",
+    "gold_ids": [
+      "2606.04127"
+    ],
+    "reference": "The biomedical RAG study: retrieval gave only small, inconsistent gains (~1-2 pts) across 5 models, 10 datasets, 4 retrieval methods.",
+    "type": "retrieval_stress",
+    "verified": false
+  },
+  {
+    "id": "g13",
+    "q": "What does the chunking-methods evaluation weigh proposed chunking strategies against?",
+    "gold_ids": [
+      "2606.00881"
+    ],
+    "reference": "Their effectiveness vs. computational cost and limitations - questioning whether new methods beat fixed-size/semantic chunking.",
+    "type": "synthesis",
+    "verified": false
+  },
+  {
+    "id": "g14",
+    "q": "In the academic-texts chunking study, how reliable was RAGAs faithfulness?",
+    "gold_ids": [
+      "2607.01852"
+    ],
+    "reference": "RAGAs-based faithfulness showed limited reliability in that setup (long structured academic theses).",
+    "type": "attribution",
+    "verified": false
+  },
+  {
+    "id": "g15",
+    "q": "What three phases does the NightFeats multi-agent RAG system decompose knowledge synthesis into?",
+    "gold_ids": [
+      "2606.11199"
+    ],
+    "reference": "Retrieval, curation, and composition - each with explicit intermediate representations and handoff contracts.",
+    "type": "attribution",
+    "verified": false
+  },
+  {
+    "id": "g16",
+    "q": "What signal does CAR use to rerank documents by usefulness rather than relevance?",
+    "gold_ids": [
+      "2605.04495"
+    ],
+    "reference": "The change in generator confidence as a document-usefulness signal (training-free, plug-and-play).",
+    "type": "method",
+    "verified": false
+  },
+  {
+    "id": "g17",
+    "q": "What three roles does MADRAG use to score analytic essays?",
+    "gold_ids": [
+      "2606.06754"
+    ],
+    "reference": "An Advocate (strengths), a Skeptic (weaknesses), and a Judge (aggregates), with rubric-aligned exemplar retrieval.",
+    "type": "attribution",
+    "verified": false
+  },
+  {
+    "id": "g18",
+    "q": "What quantity does GASP use to detect hallucinations at the sentence level?",
+    "gold_ids": [
+      "2607.04223"
+    ],
+    "reference": "'Grounding sensitivity' - how strongly each sentence's likelihood depends on retrieved evidence (re-scoring with full/no/removed-chunk context).",
+    "type": "method",
+    "verified": false
+  },
+  {
+    "id": "g19",
+    "q": "What three-way decision does SURE-RAG's verifier make about retrieved evidence?",
+    "gold_ids": [
+      "2605.03534"
+    ],
+    "reference": "Whether evidence supports, refutes, or is insufficient for the answer - answering only when support is established.",
+    "type": "method",
+    "verified": false
+  },
+  {
+    "id": "g20",
+    "q": "What limitation of fixed-passage RAG does AB-RAG address?",
+    "gold_ids": [
+      "2606.29090"
+    ],
+    "reference": "Retrieving a fixed number of passages regardless of difficulty; AB-RAG adaptively decides how much to retrieve and how far to trust the answer, without retraining.",
+    "type": "synthesis",
+    "verified": false
+  },
+  {
+    "id": "g21",
+    "q": "What does QASC integrate into the chunking stage that fixed/semantic chunking doesn't?",
+    "gold_ids": [
+      "2605.22834"
+    ],
+    "reference": "The user query - it builds chunks dynamically by integrating the query into segmentation (with contextual window expansion).",
+    "type": "method",
+    "verified": false
+  },
+  {
+    "id": "g22",
+    "q": "Which audit found that automatic attribution scorers are NOT interchangeable across datasets?",
+    "gold_ids": [
+      "2606.23915"
+    ],
+    "reference": "The 8-scorer audit: no scorer stayed within the best scorer's 95% CI on every dataset/construct, so attribution metrics don't transfer reliably.",
+    "type": "retrieval_stress",
+    "verified": false
+  },
+  {
+    "id": "g23",
+    "q": "Why does SEMA-RAG argue single-round static retrieval is inadequate for medical reasoning?",
+    "gold_ids": [
+      "2605.17101"
+    ],
+    "reference": "Clinical reasoning is multi-stage; static retrieval gives weak clinically-grounded query translation and no iterative sufficiency feedback, so it can't form reliable evidence chains.",
+    "type": "synthesis",
+    "verified": false
+  },
+  {
+    "id": "g24",
+    "q": "What three ideas underpin the retrieval pipeline for the Ukrainian document-understanding task?",
+    "gold_ids": [
+      "2605.10296"
+    ],
+    "reference": "Contextual PDF chunking; question-and-answer-option-aware dense retrieval + reranking; constrained generation from reranked passages (Qwen3-Embedding-8B).",
+    "type": "attribution",
+    "verified": false
+  },
+  {
+    "id": "g25",
+    "q": "What corpus and gold labels does the German legal chunking study use?",
+    "gold_ids": [
+      "2605.19806"
+    ],
+    "reference": "The German Civil Code as a structured benchmark, with a legal-QA dataset using section-level gold labels (measuring recall, latency, etc.).",
+    "type": "attribution",
+    "verified": false
+  },
+  {
+    "id": "a01",
+    "q": "What is the capital of France?",
+    "gold_ids": [],
+    "reference": null,
+    "type": "abstention",
+    "verified": false
+  },
+  {
+    "id": "a02",
+    "q": "What is the best optimizer for training CNNs for image classification?",
+    "gold_ids": [],
+    "reference": null,
+    "type": "abstention",
+    "verified": false
+  },
+  {
+    "id": "a03",
+    "q": "Who won the 2022 FIFA World Cup?",
+    "gold_ids": [],
+    "reference": null,
+    "type": "abstention",
+    "verified": false
+  },
+  {
+    "id": "a04",
+    "q": "How do I bake sourdough bread at home?",
+    "gold_ids": [],
+    "reference": null,
+    "type": "abstention",
+    "verified": false
+  },
+  {
+    "id": "a05",
+    "q": "What is the boiling point of water at sea level?",
+    "gold_ids": [],
+    "reference": null,
+    "type": "abstention",
+    "verified": false
+  }
+]

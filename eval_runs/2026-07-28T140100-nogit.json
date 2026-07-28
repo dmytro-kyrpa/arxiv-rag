@@ -1,0 +1,176 @@
+{
+  "config": {
+    "voyage_model": "voyage-3",
+    "claude_model": "claude-sonnet-4-6",
+    "k": 5,
+    "corpus_size": 500,
+    "git_sha": "nogit",
+    "timestamp": "2026-07-28T14:01:00"
+  },
+  "retrieval": {
+    "n": 25,
+    "context_recall": 0.96,
+    "mrr": 0.908,
+    "by_type": {
+      "attribution": 1.0,
+      "synthesis": 0.8,
+      "method": 1.0,
+      "retrieval_stress": 1.0
+    },
+    "misses": [
+      "g20"
+    ],
+    "rows": [
+      {
+        "id": "g01",
+        "type": "attribution",
+        "hit": true,
+        "rank": 1
+      },
+      {
+        "id": "g02",
+        "type": "attribution",
+        "hit": true,
+        "rank": 1
+      },
+      {
+        "id": "g03",
+        "type": "attribution",
+        "hit": true,
+        "rank": 1
+      },
+      {
+        "id": "g04",
+        "type": "synthesis",
+        "hit": true,
+        "rank": 5
+      },
+      {
+        "id": "g05",
+        "type": "method",
+        "hit": true,
+        "rank": 1
+      },
+      {
+        "id": "g06",
+        "type": "attribution",
+        "hit": true,
+        "rank": 1
+      },
+      {
+        "id": "g07",
+        "type": "method",
+        "hit": true,
+        "rank": 1
+      },
+      {
+        "id": "g08",
+        "type": "attribution",
+        "hit": true,
+        "rank": 1
+      },
+      {
+        "id": "g09",
+        "type": "method",
+        "hit": true,
+        "rank": 1
+      },
+      {
+        "id": "g10",
+        "type": "attribution",
+        "hit": true,
+        "rank": 2
+      },
+      {
+        "id": "g11",
+        "type": "synthesis",
+        "hit": true,
+        "rank": 1
+      },
+      {
+        "id": "g12",
+        "type": "retrieval_stress",
+        "hit": true,
+        "rank": 1
+      },
+      {
+        "id": "g13",
+        "type": "synthesis",
+        "hit": true,
+        "rank": 1
+      },
+      {
+        "id": "g14",
+        "type": "attribution",
+        "hit": true,
+        "rank": 1
+      },
+      {
+        "id": "g15",
+        "type": "attribution",
+        "hit": true,
+        "rank": 1
+      },
+      {
+        "id": "g16",
+        "type": "method",
+        "hit": true,
+        "rank": 1
+      },
+      {
+        "id": "g17",
+        "type": "attribution",
+        "hit": true,
+        "rank": 1
+      },
+      {
+        "id": "g18",
+        "type": "method",
+        "hit": true,
+        "rank": 1
+      },
+      {
+        "id": "g19",
+        "type": "method",
+        "hit": true,
+        "rank": 1
+      },
+      {
+        "id": "g20",
+        "type": "synthesis",
+        "hit": false,
+        "rank": null
+      },
+      {
+        "id": "g21",
+        "type": "method",
+        "hit": true,
+        "rank": 1
+      },
+      {
+        "id": "g22",
+        "type": "retrieval_stress",
+        "hit": true,
+        "rank": 1
+      },
+      {
+        "id": "g23",
+        "type": "synthesis",
+        "hit": true,
+        "rank": 1
+      },
+      {
+        "id": "g24",
+        "type": "attribution",
+        "hit": true,
+        "rank": 1
+      },
+      {
+        "id": "g25",
+        "type": "attribution",
+        "hit": true,
+        "rank": 1
+      }
+    ]
+  }
+}
